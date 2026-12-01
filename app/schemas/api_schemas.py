@@ -35,7 +35,7 @@ class ProfessorResponse(BaseModel):
     id: int
     email: EmailStr
     full_name: str
-    roel: str
+    role: str
     department: str
     title: str
     
