@@ -43,7 +43,7 @@ async def entity_already_exists_handler(request: Request, exc: EntityAlreadyExis
 @app.exception_handler(BusinessRuleViolationError)
 async def business_rule_violation_handler(request: Request, exc: BusinessRuleViolationError):
     return JSONResponse(
-        status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+        status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
         content={"detail": exc.message},
     )
     
