@@ -27,7 +27,7 @@ class UserRepository:
     
     def create_student(self, student_data: StudentCreate) -> Student:
         db_student = Student(**student_data.model_dump())
-        slf.db.add(db_student)
+        self.db.add(db_student)
         self.db.commit()
         self.db.refresh(db_student)
         return db_student
@@ -43,6 +43,6 @@ class UserRepository:
     def create_professor(self, professor_data: ProfessorCreate) -> Professor:
         db_professor = Professor(**professor_data.model_dump())
         self.db.add(db_professor)
-        slf.db.commit()
+        self.db.commit()
         self.db.refresh(db_professor)
         return db_professor
